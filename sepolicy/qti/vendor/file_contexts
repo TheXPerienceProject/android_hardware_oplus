@@ -3,6 +3,7 @@
 
 # Audio Amplifier
 /dev/aw882xx_smartpa    u:object_r:oplus_awsmartpa_device:s0
+/dev/tfa98xx            u:object_r:oplus_tfasmartpa_device:s0
 
 # Camera
 /data/vendor/camera_update(/.*)?                                                u:object_r:vendor_camera_update_data_file:s0
@@ -26,7 +27,8 @@
 /odm/bin/commcenterd    u:object_r:hal_oplus_commcenter_aidl_exec:s0
 
 # CommonDcs
-/vendor/bin/hw/vendor\.oplus\.hardware\.commondcs-service    u:object_r:hal_oplus_commondcs_aidl_exec:s0
+/vendor/bin/hw/vendor\.oplus\.hardware\.commondcs-service         u:object_r:hal_oplus_commondcs_aidl_exec:s0
+/vendor/bin/hw/vendor\.oplus\.hardware\.commondcs@1\.0-service    u:object_r:hal_oplus_commondcs_default_exec:s0
 
 # Display
 /vendor/bin/hw/vendor\.lineage\.livedisplay-service\.oplus          u:object_r:hal_lineage_livedisplay_qti_exec:s0
@@ -56,8 +58,11 @@
 /dev/esim-gpio                                                         u:object_r:esim_gpio_device:s0
 
 # Face unlock
+/data/vendor/face(/.*)?                                                                   u:object_r:vendor_face_data_file:s0
 /data/vendor_de/[0-9]+/faceunlock(_ori)?(/.*)?                                            u:object_r:face_picture_file:s0
 /(odm|vendor/odm)/bin/hw/vendor\.oplus\.hardware\.biometrics\.face@1\.0-service(_uff)?    u:object_r:hal_oplus_face_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.face-service\.oneplus                       u:object_r:hal_oneplus_face_exec:s0
+/vendor/etc/faceunlock(/.*)?                                                              u:object_r:vendor_face_resources_file:s0
 
 # Fingerprint
 /data/vendor/fingerprint(_ori)?(/.*)?                                                            u:object_r:fingerprint_vendor_data_file:s0
@@ -79,6 +84,9 @@
 # IR
 /dev/oplus_consumer_ir                                 u:object_r:oplus_consumer_ir_device:s0
 /vendor/bin/hw/android\.hardware\.ir-service\.oplus    u:object_r:hal_ir_default_exec:s0
+
+# KeyMint
+/vendor/bin/KmSetDeviceIds    u:object_r:vendor_kmsetdeviceids_exec:s0
 
 # Logo
 /dev/block/platform/soc/1d84000\.ufshc/by-name/logo_[ab]    u:object_r:vendor_custom_ab_block_device:s0
@@ -198,6 +206,7 @@
 /data/vendor/touch(/.*)?                                                   u:object_r:vendor_persist_oplus_touch_file:s0
 /data/vendor/touchconfig(/.*)?                                             u:object_r:vendor_persist_oplus_touch_file:s0
 /dev/hbp_core(/.*)?                                                        u:object_r:oplus_touchdaemon_device:s0
+/dev/hbp_report0                                                           u:object_r:oplus_touchdaemon_device:s0
 /dev/hbp0                                                                  u:object_r:oplus_touchdaemon_device:s0
 /dev/hbp1                                                                  u:object_r:oplus_touchdaemon_device:s0
 /dev/socket/hidl2touchdaemon_client                                        u:object_r:oplus_touchdaemon_socket:s0
